@@ -1,6 +1,6 @@
 #include <bits/stdc++.h>
 #include <cstring>
-#include <new>
+
 using namespace std;
 #define INF 0x3f3f3f3f
 
@@ -16,17 +16,18 @@ vector<e> G[N];
 int dis[N];
 bool vis[N];
 
-void dijkstra() {
+void dijkstra(int s) {
   memset(dis, INF, sizeof(dis));
   memset(vis, false, sizeof(vis));
 
-  dis[1] = 0;
+  dis[s] = 0;
 
   for (int i = 1; i <= n; i++) {
-    int x = -1, m = INF;
+    int x = -1, md = INF;
     for (int y = 1; y <= n; y++)
-      if (!vis[y] && dis[y] <= m)
-        m = dis[x = y];
+      if (!vis[y] && dis[y] < md)
+        md = dis[x = y];
+    if(x == -1)break;
     vis[x] = true;
     for (auto edge : G[x]) {
       if (dis[edge.to] > dis[x] + edge.w)
@@ -44,7 +45,7 @@ int main() {
     G[v].push_back({u, w});
   }
 
-  dijkstra();
+  dijkstra(1);
 
   if (dis[n] == INF)
     printf("orz\n");

@@ -51,7 +51,7 @@ int main()
   bool ava = false;
   for(maxd = 1;;maxd++)
     {
-      memset(ans,-1,sizeof(-1));
+      memset(ans,-1,sizeof(ans));
       if(dfs(0,get_first(a,b),a,b)){ava = true;break;}
     }
   if(!ava)printf("%d\n",-1);

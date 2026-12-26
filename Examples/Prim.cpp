@@ -24,8 +24,8 @@ long long Prim() {
 
   priority_queue<pair<int, int>, vector<pair<int, int>>,
                  greater<pair<int, int>>>
-      pq;
-
+    pq;
+  
   dis[1] = 0;
   pq.push({0, 1});
 
@@ -48,8 +48,7 @@ long long Prim() {
       break;
 
     for (auto e : G[u]) {
-      int v = e.to;
-      int w = e.w;
+      int v = e.to, w = e.w;
 
       if (!vis[v] && w < dis[v]) {
         dis[v] = w;
